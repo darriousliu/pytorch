@@ -1,0 +1,30 @@
+[versions]
+agp = "8.9.3"
+minSdk = "21"
+targetSdk = "34"
+compileSdk = "34"
+buildTools = "34.0.0"
+kotlin = "2.1.21"
+
+core = "1.2.0"
+extJUnit = "1.1.1"
+runner = "1.2.0"
+rules = "1.2.0"
+junit = "4.13.2"
+
+fbjniJavaOnly = "0.7.0"
+soLoaderNativeLoader = "0.12.1"
+coreKtx = "1.16.0"
+
+[libraries]
+jsr305 = { module = "com.google.code.findbugs:jsr305", version = "3.0.1" }
+fbjni-java-only = { module = "com.facebook.fbjni:fbjni-java-only", version.ref = "fbjniJavaOnly" }
+soLoader-nativeloader = { module = "com.facebook.soloader:nativeloader", version.ref = "soLoaderNativeLoader" }
+core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+maven-publish = { id = "maven-publish" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
