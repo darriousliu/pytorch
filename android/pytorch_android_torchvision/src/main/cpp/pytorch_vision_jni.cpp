@@ -8,7 +8,7 @@ namespace pytorch_vision_jni {
 
 static void imageYUV420CenterCropToFloatBuffer(
     JNIEnv* jniEnv,
-    jclass,
+    jobject,
     jobject yBuffer,
     jint yRowStride,
     jint yPixelStride,

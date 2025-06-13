@@ -1,9 +1,9 @@
-package org.pytorch;
+package org.pytorch
 
-interface INativePeer {
-  void resetNative();
+internal interface INativePeer {
+    fun resetNative()
 
-  IValue forward(IValue... inputs);
+    fun forward(vararg inputs: IValue): IValue
 
-  IValue runMethod(String methodName, IValue... inputs);
+    fun runMethod(methodName: String, vararg inputs: IValue): IValue
 }

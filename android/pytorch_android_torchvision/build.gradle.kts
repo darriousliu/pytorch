@@ -1,7 +1,15 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     `maven-publish`
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
 }
 
 android {
@@ -21,6 +29,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            debugSymbolLevel = "NONE"
         }
     }
 
@@ -52,6 +61,11 @@ android {
             excludes += setOf("META-INF/DEPENDENCIES", "META-INF/LICENSE")
         }
     }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
 }
 
 dependencies {
@@ -81,7 +95,7 @@ publishing {
         create<MavenPublication>("release") {
             groupId = "org.pytorch"
             artifactId = "pytorch_android_torchvision_lite"
-            version = "2.2.0"
+            version = "2.7.1"
             afterEvaluate {
                 from(components["release"])
             }
