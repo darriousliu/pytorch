@@ -1,7 +1,15 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     `maven-publish`
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
 }
 
 android {
@@ -77,8 +85,10 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
-    kotlinOptions {
-        jvmTarget = "1.8"
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
 }
 
@@ -149,7 +159,7 @@ publishing {
         create<MavenPublication>("release") {
             groupId = "org.pytorch"
             artifactId = "pytorch_android_lite"
-            version = "2.2.0"
+            version = "2.7.1"
             artifact(addHeadersToAar)
             afterEvaluate {
                 from(components.getByName("release"))

@@ -1,46 +1,58 @@
-package org.pytorch;
+package org.pytorch
 
-import com.facebook.jni.HybridData;
-import com.facebook.jni.annotations.DoNotStrip;
-import com.facebook.soloader.nativeloader.NativeLoader;
-import java.util.Map;
+import com.facebook.jni.HybridData
+import com.facebook.jni.annotations.DoNotStrip
+import com.facebook.soloader.nativeloader.NativeLoader
 
-class NativePeer implements INativePeer {
-  static {
-    NativeLoader.loadLibrary("pytorch_jni");
-    PyTorchCodegenLoader.loadNativeLibs();
-  }
+internal class NativePeer : INativePeer {
+    private val mHybridData: HybridData
 
-  private final HybridData mHybridData;
+    constructor(
+        moduleAbsolutePath: String,
+        extraFiles: MutableMap<String, String>?,
+        device: Device
+    ) {
+        mHybridData = initHybrid(moduleAbsolutePath, extraFiles, device.jniCode)
+    }
 
-  @DoNotStrip
-  private static native HybridData initHybrid(
-      String moduleAbsolutePath, Map<String, String> extraFiles, int deviceJniCode);
+    constructor(
+        assetName: String,  /* android.content.res.AssetManager */
+        androidAssetManager: Any,
+        device: Device
+    ) {
+        mHybridData = initHybridAndroidAsset(assetName, androidAssetManager, device.jniCode)
+    }
 
-  @DoNotStrip
-  private static native HybridData initHybridAndroidAsset(
-      String assetName, /* android.content.res.AssetManager */
-      Object androidAssetManager,
-      int deviceJniCode);
+    override fun resetNative() {
+        mHybridData.resetNative()
+    }
 
-  NativePeer(String moduleAbsolutePath, Map<String, String> extraFiles, Device device) {
-    mHybridData = initHybrid(moduleAbsolutePath, extraFiles, device.jniCode);
-  }
+    @DoNotStrip
+    external override fun forward(vararg inputs: IValue): IValue
 
-  NativePeer(
-      String assetName, /* android.content.res.AssetManager */
-      Object androidAssetManager,
-      Device device) {
-    mHybridData = initHybridAndroidAsset(assetName, androidAssetManager, device.jniCode);
-  }
+    @DoNotStrip
+    external override fun runMethod(methodName: String, vararg inputs: IValue): IValue
 
-  public void resetNative() {
-    mHybridData.resetNative();
-  }
+    companion object {
+        init {
+            NativeLoader.loadLibrary("pytorch_jni")
+            PyTorchCodegenLoader.loadNativeLibs()
+        }
 
-  @DoNotStrip
-  public native IValue forward(IValue... inputs);
+        @DoNotStrip
+        @JvmStatic
+        private external fun initHybrid(
+            moduleAbsolutePath: String,
+            extraFiles: MutableMap<String, String>?,
+            deviceJniCode: Int
+        ): HybridData
 
-  @DoNotStrip
-  public native IValue runMethod(String methodName, IValue... inputs);
+        @DoNotStrip
+        @JvmStatic
+        private external fun initHybridAndroidAsset(
+            assetName: String,  /* android.content.res.AssetManager */
+            androidAssetManager: Any,
+            deviceJniCode: Int
+        ): HybridData
+    }
 }
