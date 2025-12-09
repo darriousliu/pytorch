@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-include(":app", ":pytorch_android", ":pytorch_android_torchvision")
+include(":pytorch_android", ":pytorch_android_torchvision")
 
 project(":pytorch_android_torchvision").projectDir = file("pytorch_android_torchvision")
 

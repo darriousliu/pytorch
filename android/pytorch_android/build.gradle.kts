@@ -14,7 +14,7 @@ kotlin {
 
 android {
     namespace = "org.pytorch" // 新增，必须指定
-    compileSdk = 35
+    compileSdk = libs.versions.compileSdk.get().toInt()
     ndkVersion = "28.1.13356709"
 
     publishing {
@@ -25,7 +25,7 @@ android {
     }
 
     defaultConfig {
-        minSdk = 21
+        minSdk = libs.versions.minSdk.get().toInt()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
@@ -159,7 +159,7 @@ publishing {
         create<MavenPublication>("release") {
             groupId = "org.pytorch"
             artifactId = "pytorch_android_lite"
-            version = "2.7.1"
+            version = "2.9.1"
             artifact(addHeadersToAar)
             afterEvaluate {
                 from(components.getByName("release"))
